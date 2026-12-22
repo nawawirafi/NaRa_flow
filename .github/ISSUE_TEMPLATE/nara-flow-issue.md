@@ -15,7 +15,7 @@ assignees: ""
 ## Ruang Lingkup
 
 ### In-Scope (Termasuk Dikerjakan)
-<!-- Daftar spesifik file, fitur, atau bagian yang HARUS dikerjakan pada Issue ini. -->
+<!-- Daftar spesifik fitur, halaman, atau file yang HARUS dikerjakan pada Issue ini. -->
 - 
 - 
 
@@ -26,7 +26,8 @@ assignees: ""
 ---
 
 ## Aturan Bisnis Terkait
-<!-- Tandai atau tambahkan aturan bisnis dari RULES.md yang berlaku untuk Issue ini. -->
+<!-- Tandai atau tambahkan aturan bisnis dari RULES.md / docs/ yang berlaku untuk Issue ini. -->
+- [ ] Selaras dengan `RULES.md` dan dokumentasi terkait di `docs/` (AS-IS/TO-BE, ERD, flowchart).
 - [ ] Validasi stok di sisi server sebelum checkout.
 - [ ] Pembaruan status produk otomatis (`tersedia` -> `dipesan` -> `terjual` / kembali `tersedia` saat batal) untuk mencegah *double booking*.
 - [ ] Transaksi berstatus `selesai` tidak boleh di-*hard delete*.
@@ -38,8 +39,8 @@ assignees: ""
 ---
 
 ## Acceptance Criteria
-<!-- Kriteria terukur agar Issue ini dinyatakan selesai (mencakup happy path, edge case, dan Quality Gate). -->
+<!-- Kriteria terukur agar Issue ini dinyatakan selesai (mencakup happy path, skenario gagal, dan Quality Gate). -->
 - [ ] **Happy Path**: 
-- [ ] **Edge Case / Validasi Error**: 
-- [ ] **Keamanan**: Validasi *server-side*, *prepared statements*, *XSS escaping*, dan bebas kredensial/secret di kode.
-- [ ] **Kebersihan Kode & Lint**: Bebas `var_dump`/`console.log` sisa debug dan lolos `php -l`.
+- [ ] **Skenario Gagal / Edge Case**: 
+- [ ] **Keamanan Dasar**: Validasi *server-side*, *prepared statements*, *XSS escaping*, serta bebas kredensial/secret/`.env` di kode.
+- [ ] **Kebersihan Kode & Log**: Bebas error log/console, bebas `var_dump`/`console.log` sisa debug, dan lolos `php -l`.
