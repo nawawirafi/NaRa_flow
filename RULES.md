@@ -1,8 +1,9 @@
-# RULES.md — Pedoman Pengembangan & Guardrails Agen AI
+# RULES.md — Pedoman Pengembangan & Guardrails Agen AI (NaRa Flow v2.0)
 
 ## 1. Identitas Model Kerja
-- **Nama Model Kerja**: **NaRa Flow** (*Nawawi Rafi Flow*)
+- **Nama Model Kerja**: **NaRa Flow v2.0** (*Nawawi Rafi Flow*)
 - **Prinsip Utama**: Solo Issue-to-PR (**1 Issue · 1 Branch · 1 PR**)
+- **Alur 4 Fase**: `1. Persiapan & Spec` -> `2. Eksekusi AI` -> `3. Verifikasi & Quality Gate` -> `4. GitHub PR, Merge & Cleanup`
 - **Tools Utama**: **Google Antigravity + GitHub**
 
 ---
@@ -60,10 +61,67 @@
 
 ---
 
-## 6. Guardrails Agen AI
+## 6. Konvensi Branch & Commit
+
+### A. Branch Naming Convention
+Setiap tugas wajib dikerjakan pada branch baru dari `main` dengan format `<tipe>/issue-<X>-<deskripsi-singkat>` (huruf kecil, dipisah tanda hubung):
+- `feat/issue-X-...` — Penambahan fitur baru (contoh: `feat/issue-4-katalog-produk-ternak`)
+- `fix/issue-X-...` — Perbaikan bug atau cacat fungsional (contoh: `fix/issue-7-cegah-double-booking`)
+- `docs/issue-X-...` — Pembaruan dokumentasi, ERD, flowchart, atau panduan (contoh: `docs/issue-2-erd-database`)
+- `refactor/issue-X-...` — Perbaikan struktur/kualitas kode tanpa mengubah perilaku bisnis (contoh: `refactor/issue-9-rapikan-pesanan-model`)
+
+*(Untuk tugas pemeliharaan/fondasi tanpa nomor Issue, gunakan prefiks yang sesuai seperti `docs/upgrade-nara-flow-v2` atau `chore/...`.)*
+
+### B. Conventional Commits
+Semua pesan commit wajib mengikuti format **Conventional Commits**:
+```text
+<tipe>: <ringkasan singkat dalam Bahasa Indonesia> (closes #X)
+```
+Tipe yang digunakan:
+- `feat:` — Penambahan fitur baru
+- `fix:` — Perbaikan bug
+- `docs:` — Perubahan dokumentasi saja
+- `refactor:` — Refaktorisasi kode tanpa menambah fitur atau mengubah perilaku
+- `chore:` — Pemeliharaan konfigurasi, CI/CD, template, atau struktur proyek
+
+Contoh:
+- `feat: tambahkan validasi stok server-side saat checkout (closes #5)`
+- `fix: perbaiki pembaruan status produk saat pesanan dibatalkan (closes #8)`
+- `docs: lengkapi diagram ERD dan alur penjualan TO-BE (closes #2)`
+
+*Catatan*: Referensi `closes #X` wajib dicantumkan di pesan commit dan/atau deskripsi Pull Request agar Issue GitHub tertutup otomatis saat PR di-merge ke `main`.
+
+---
+
+## 7. Quality Gate Wajib Sebelum Selesai
+Sebelum pekerjaan dinyatakan siap untuk Pull Request, seluruh kriteria Quality Gate berikut **wajib lolos**:
+
+1. **Cek Fungsional**:
+   - Skenario normal (*happy path*) berjalan sesuai *Acceptance Criteria* pada Issue.
+   - Skenario ekstrem & kegagalan (*edge case*, input kosong/tidak valid, stok habis, akses ilegal) ditangani dengan benar dan menampilkan pesan Bahasa Indonesia yang jelas.
+   - Tidak ada error sintaks PHP (`php -l`), error query SQL, atau error runtime di Console browser.
+2. **Cek Keamanan**:
+   - Seluruh input tervalidasi di sisi server (*server-side validation*).
+   - Seluruh query SQL menggunakan *prepared statements* (tanpa interpolasi string langsung ke query).
+   - Seluruh output dinamis ke HTML menerapkan *XSS escaping* (`htmlspecialchars(..., ENT_QUOTES, 'UTF-8')`).
+   - Tidak ada kredensial, API key, password, token, atau file `.env` yang tertanam di dalam kode maupun staging Git.
+3. **Cek Kebersihan Kode**:
+   - Tidak ada sisa kode debug seperti `var_dump()`, `print_r()`, `die()`, `dd()`, atau `console.log()`.
+   - Tidak ada file sementara, komentar mati yang tidak relevan, atau perubahan di luar cakupan *In-Scope* Issue.
+
+---
+
+## 8. Guardrails Agen AI
 Setiap agen AI (termasuk Google Antigravity) yang bekerja pada repositori ini **wajib** mematuhi batasan berikut:
-1. **Lindungi Konfigurasi Sensitif**: **Jangan pernah mengedit, menimpa, membaca kredensial untuk dibagikan, atau menghapus file `.env`** maupun konfigurasi sensitif lokal lainnya.
+1. **Lindungi Konfigurasi Sensitif**: **Jangan pernah mengedit, menimpa, membocorkan kredensial, atau menghapus file `.env`** maupun konfigurasi sensitif lokal lainnya.
 2. **Perubahan Skema via Migrasi Baru**: **Jangan mengubah file skema/migrasi atau struktur tabel lama secara langsung.** Setiap perubahan struktur database wajib dibuat melalui skrip migrasi baru di `database/migrations/`.
 3. **Tanpa Package Eksternal Tanpa Izin**: **Jangan menambahkan library, framework, atau package eksternal** (Composer, npm, CDN baru, dll.) tanpa izin eksplisit dari pemilik proyek.
-4. **Disiplin Ruang Lingkup (1 Issue · 1 Branch)**: Selalu fokus pada **1 Issue dan 1 branch per sesi**. Hindari perubahan tidak relevan atau *refactoring* di luar cakupan Issue yang sedang dikerjakan.
-5. **Ringkasan Perubahan Wajib**: Setelah menyelesaikan pekerjaan, agen AI **wajib menampilkan ringkasan daftar file yang dibuat, diubah, atau dihapus** beserta catatan verifikasi lokal yang diperlukan.
+4. **Disiplin Ruang Lingkup (1 Issue · 1 Branch)**: Selalu fokus pada **1 Issue dan 1 branch per sesi**. Patuhi batasan *In-Scope* dan *Out-of-Scope* serta jangan menghapus atau merusak kode fitur yang sudah berjalan.
+
+---
+
+## 9. Definition of Done (DoD) — Laporan Wajib Akhir Sesi
+Di setiap akhir sesi pengerjaan, agen AI **wajib** menyampaikan ringkasan terstruktur yang mencakup tiga komponen berikut:
+1. **Daftar File Diubah**: Rincian seluruh file yang dibuat, dimodifikasi, atau dihapus beserta ringkasan perubahannya.
+2. **Dampak Database**: Penjelasan skrip migrasi/seeder baru atau perubahan skema yang perlu dijalankan (atau nyatakan secara eksplisit *"Tidak ada dampak database"* apabila tidak ada perubahan skema/data).
+3. **Cara Uji Manual**: Langkah-langkah konkret untuk menguji perubahan secara lokal (mencakup *happy path*, *edge case*, dan verifikasi lint/error).

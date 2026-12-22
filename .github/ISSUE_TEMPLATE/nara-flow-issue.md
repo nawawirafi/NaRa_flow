@@ -1,35 +1,45 @@
 ---
-name: NaRa Flow Issue
-about: Template ringkas tugas tunggal berbasis NaRa Flow (1 Issue · 1 Branch · 1 PR)
+name: NaRa Flow v2.0 Issue
+about: Template spesifikasi tugas tunggal berbasis NaRa Flow v2.0 (1 Issue · 1 Branch · 1 PR)
 title: "[TUGAS] "
 labels: ""
 assignees: ""
 ---
 
-## Deskripsi Tugas
-<!-- Jelaskan secara singkat dan spesifik fitur, perbaikan, atau pembaruan yang harus dikerjakan pada Issue ini. -->
+## Tujuan
+<!-- Jelaskan masalah yang ingin diselesaikan atau hasil akhir yang ingin dicapai dari Issue ini. -->
 
-- **Tujuan**:
-- **Cakupan / Area Terdampak** *(contoh: `app/Controllers`, `app/Models`, `views`, `database/migrations`, `docs`)*:
-- **Catatan Tambahan** *(opsional)*:
 
 ---
 
-## Aturan Bisnis / Kriteria Selesai
-<!-- Definisikan aturan bisnis yang wajib dipenuhi dan kondisi terukur agar Issue ini dinyatakan selesai. -->
+## Ruang Lingkup
 
-- [ ] Mematuhi konvensi `RULES.md` (`id` sebagai Primary Key, penamaan `snake_case`, `ENUM` status konsisten, komentar & pesan error berbahasa Indonesia).
-- [ ] Validasi *server-side*, *prepared statements*, dan *escaping* output sudah diterapkan.
-- [ ] Aturan bisnis spesifik terpenuhi *(contoh: validasi stok sebelum checkout / cegah double booking / transaksi `selesai` tidak di-hard delete)*:
+### In-Scope (Termasuk Dikerjakan)
+<!-- Daftar spesifik file, fitur, atau bagian yang HARUS dikerjakan pada Issue ini. -->
+- 
+- 
+
+### Out-of-Scope (Tidak Termasuk)
+<!-- Daftar hal yang sengaja TIDAK dikerjakan agar ruang lingkup tetap fokus pada 1 Issue. -->
+- 
+
+---
+
+## Aturan Bisnis Terkait
+<!-- Tandai atau tambahkan aturan bisnis dari RULES.md yang berlaku untuk Issue ini. -->
+- [ ] Validasi stok di sisi server sebelum checkout.
+- [ ] Pembaruan status produk otomatis (`tersedia` -> `dipesan` -> `terjual` / kembali `tersedia` saat batal) untuk mencegah *double booking*.
+- [ ] Transaksi berstatus `selesai` tidak boleh di-*hard delete*.
+- [ ] Konvensi database & kode (`id` Primary Key, `snake_case`, `ENUM` konsisten, komentar & pesan error berbahasa Indonesia).
+- [ ] Perubahan skema database (jika ada) dibuat via skrip migrasi baru di `database/migrations/`.
+- [ ] Aturan bisnis khusus lainnya *(isi jika ada)*:
   - 
-- [ ] Perubahan struktur database (jika ada) dibuat melalui skrip migrasi baru di `database/migrations/`.
 
 ---
 
-## Checklist Uji Lokal
-<!-- Centang seluruh poin berikut sebelum membuka Pull Request ke branch main. -->
-
-- [ ] Fitur/perbaikan berjalan sesuai ekspektasi di lingkungan lokal (skenario normal & kasus gagal/edge case).
-- [ ] Tidak ada error PHP, error query SQL, atau error di Console browser.
-- [ ] File `.env` tidak ikut termodifikasi atau masuk staging Git.
-- [ ] Ruang lingkup perubahan hanya mencakup 1 Issue ini pada 1 branch khusus.
+## Acceptance Criteria
+<!-- Kriteria terukur agar Issue ini dinyatakan selesai (mencakup happy path, edge case, dan Quality Gate). -->
+- [ ] **Happy Path**: 
+- [ ] **Edge Case / Validasi Error**: 
+- [ ] **Keamanan**: Validasi *server-side*, *prepared statements*, *XSS escaping*, dan bebas kredensial/secret di kode.
+- [ ] **Kebersihan Kode & Lint**: Bebas `var_dump`/`console.log` sisa debug dan lolos `php -l`.
