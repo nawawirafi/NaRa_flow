@@ -1,12 +1,12 @@
 # Sistem Penjualan Digital Peternakan
 
-Aplikasi web **Sistem Penjualan Digital Peternakan** yang dirancang untuk mengelola katalog produk ternak, mendigitalisasi alur penjualan (TO-BE), mencatat pesanan secara terstruktur, serta mendukung pengelolaan hubungan pelanggan (CRM). Proyek ini dikembangkan menggunakan model kerja **NaRa Flow (Nawawi Rafi Flow)** berbasis *Solo Issue-to-PR* (`1 Issue · 1 Branch · 1 PR`) dengan dukungan **Google Antigravity + GitHub**.
+Aplikasi web **Sistem Penjualan Digital Peternakan** yang dirancang untuk mengelola katalog produk ternak, mendigitalisasi alur penjualan (TO-BE), mencatat pesanan secara terstruktur, serta mendukung pengelolaan hubungan pelanggan (CRM). Proyek ini dikembangkan menggunakan model kerja **NaRa Flow v2.0 (Nawawi Rafi Flow)** — model kerja **Solo Issue-to-PR** (`1 Issue · 1 Branch · 1 PR`) berbasis **Google Antigravity + GitHub**.
 
 ---
 
 ## Fitur Utama
 - **Katalog Produk Ternak**: Pengelolaan daftar produk ternak lengkap dengan status ketersediaan konsisten (`tersedia`, `dipesan`, `terjual`).
-- **Alur Penjualan Digital (TO-BE)**: Proses pemesanan dan checkout dengan validasi stok server-side dan pembaruan status produk otomatis untuk mencegah *double booking*.
+- **Alur Penjualan Digital (TO-BE)**: Proses pemesanan dan checkout dengan validasi stok *server-side* dan pembaruan status produk otomatis untuk mencegah *double booking*.
 - **Pencatatan & Pelacakan Pesanan**: Manajemen siklus hidup pesanan (`menunggu`, `diproses`, `selesai`, `dibatalkan`) dengan perlindungan data transaksi selesai (tanpa *hard delete*).
 - **CRM (Customer Relationship Management)**: Pencatatan profil pelanggan dan riwayat transaksi untuk layanan purnajual serta tindak lanjut penjualan.
 
@@ -18,7 +18,8 @@ Aplikasi web **Sistem Penjualan Digital Peternakan** yang dirancang untuk mengel
 | **Backend** | PHP (Pola Arsitektur MVC) |
 | **Frontend** | HTML5, CSS3, JavaScript |
 | **Database** | MySQL / MariaDB |
-| **Workflow & Kolaborasi** | NaRa Flow (`1 Issue · 1 Branch · 1 PR`), Google Antigravity, GitHub |
+| **CI / Quality Check** | GitHub Actions (`php -l` syntax lint) |
+| **Workflow & Kolaborasi** | NaRa Flow v2.0 (`1 Issue · 1 Branch · 1 PR`), Google Antigravity, GitHub |
 
 ---
 
@@ -28,8 +29,10 @@ Aplikasi web **Sistem Penjualan Digital Peternakan** yang dirancang untuk mengel
 .
 ├── .github/
 │   ├── ISSUE_TEMPLATE/
-│   │   └── nara-flow-issue.md     # Template Issue GitHub standar NaRa Flow
-│   └── pull_request_template.md   # Template Pull Request ke branch main
+│   │   └── nara-flow-issue.md     # Template Issue GitHub standar NaRa Flow v2.0
+│   ├── workflows/
+│   │   └── php-lint.yml           # CI GitHub Actions untuk pengecekan sintaks PHP (php -l)
+│   └── pull_request_template.md   # Template Pull Request & Quality Gate ke main
 ├── app/
 │   ├── Controllers/               # Logika kontroler MVC & validasi server-side
 │   └── Models/                    # Model akses data (prepared statements)
@@ -43,8 +46,8 @@ Aplikasi web **Sistem Penjualan Digital Peternakan** yang dirancang untuk mengel
 │   └── js/                        # Skrip JavaScript sisi klien
 ├── views/                         # Tampilan antarmuka HTML/PHP
 ├── .gitignore                     # Daftar file/folder yang diabaikan Git
-├── README.md                      # Dokumentasi utama proyek & NaRa Flow
-└── RULES.md                       # Pedoman teknis, aturan bisnis, & guardrails AI
+├── README.md                      # Dokumentasi utama proyek & NaRa Flow v2.0
+└── RULES.md                       # Pedoman teknis, Quality Gate, DoD, & guardrails AI
 ```
 
 ---
@@ -53,8 +56,8 @@ Aplikasi web **Sistem Penjualan Digital Peternakan** yang dirancang untuk mengel
 
 1. **Clone Repositori**
    ```bash
-   git clone <URL_REPOSITORI_GITHUB_ANDA>
-   cd <NAMA_FOLDER_REPOSITORI>
+   git clone https://github.com/nawawirafi/NaRa_flow.git
+   cd NaRa_flow
    ```
 
 2. **Konfigurasi Lingkungan (`.env`)**
@@ -89,48 +92,74 @@ Aplikasi web **Sistem Penjualan Digital Peternakan** yang dirancang untuk mengel
 
 ---
 
-## Alur Kerja NaRa Flow (Solo Issue-to-PR)
+## Alur Kerja Pengembangan: NaRa Flow v2.0
 
-**NaRa Flow** (*Nawawi Rafi Flow*) menegakkan disiplin **1 Issue · 1 Branch · 1 PR** agar pengembangan tetap terarah, terdokumentasi, dan mudah diaudit meski dikerjakan secara solo bersama agen AI.
+**NaRa Flow v2.0** (*Nawawi Rafi Flow*) adalah model kerja **Solo Issue-to-PR** (`1 Issue · 1 Branch · 1 PR`) berbasis **Google Antigravity + GitHub** yang dibagi menjadi **4 Fase** terstruktur agar pengembangan tetap terarah, aman, bersih, dan mudah diaudit.
 
 ```text
-[1. Issue Selection] -> [2. Sync & Branch] -> [3. AI-Assisted Execution]
-        -> [4. Local Verification] -> [5. Commit & PR (closes #X)] -> [6. Review & Merge]
+[Fase 1: Persiapan & Spec] -> [Fase 2: Eksekusi di Antigravity]
+        -> [Fase 3: Verifikasi & Quality Gate] -> [Fase 4: GitHub PR, Merge & Cleanup]
 ```
 
-### Langkah 1 — Issue Selection
-- Buka tab **Issues** di GitHub dan buat atau pilih **1 Issue spesifik** menggunakan template `.github/ISSUE_TEMPLATE/nara-flow-issue.md`.
-- Pastikan deskripsi tugas, aturan bisnis/kriteria selesai, dan checklist uji lokal sudah jelas sebelum menulis kode.
+### Fase 1: Persiapan & Spec
+1. Pilih atau buat **1 Issue** di GitHub menggunakan template `.github/ISSUE_TEMPLATE/nara-flow-issue.md` dengan kriteria selesai (*Acceptance Criteria*) serta batasan *In-Scope* dan *Out-of-Scope* yang jelas.
+2. Pastikan [`RULES.md`](./RULES.md) dan dokumen terkait di folder `docs/` (AS-IS/TO-BE, ERD, flowchart) sudah selaras dengan spesifikasi Issue.
+3. Sinkronkan branch `main` lokal dan buat branch spesifik untuk Issue tersebut:
+   ```bash
+   git checkout main
+   git pull origin main
+   git checkout -b feat/issue-<X>-<deskripsi-singkat>
+   ```
 
-### Langkah 2 — Sync & Branch
-- Pastikan branch `main` lokal selalu mutakhir sebelum memulai pekerjaan baru, lalu buat 1 branch khusus sesuai nomor Issue:
-  ```bash
-  git checkout main
-  git pull origin main
-  git checkout -b feat/issue-<nomor>-<ringkasan-singkat>
-  ```
-  *(Gunakan prefiks `feat/`, `fix/`, `docs/`, atau `chore/` sesuai jenis tugas.)*
+### Fase 2: Eksekusi di Antigravity
+1. Arahkan agen AI di **Google Antigravity** untuk membaca [`RULES.md`](./RULES.md) terlebih dahulu sebelum menulis atau mengubah kode.
+2. Batasi ruang lingkup eksekusi hanya pada **1 Issue** sesuai cakupan *In-Scope* pada branch aktif.
+3. Pantau perubahan (*diff*) selama pengerjaan agar tidak melebar ke fitur lain, tidak menyentuh `.env`, dan tidak melanggar aturan bisnis.
+4. Di akhir sesi, pastikan agen AI melaporkan **Definition of Done (DoD)**: daftar file yang diubah, dampak database (jika ada), dan langkah uji manual.
 
-### Langkah 3 — AI-Assisted Execution
-- Kerjakan implementasi pada branch tersebut bersama **Google Antigravity** dengan mengacu penuh pada [`RULES.md`](./RULES.md).
-- Jaga fokus hanya pada cakupan 1 Issue aktif, patuhi konvensi database/kode, serta jangan menyentuh `.env` atau menambah package eksternal tanpa izin.
+### Fase 3: Verifikasi & Quality Gate
+Sebelum melakukan commit dan membuka Pull Request, jalankan pemeriksaan **Quality Gate** secara menyeluruh:
+1. **Uji Fungsional**: Verifikasi *happy path* maupun skenario gagal (*edge case*, validasi input, aturan bisnis stok & transaksi) sesuai *Acceptance Criteria*.
+2. **Cek Keamanan Dasar**: Pastikan tidak ada kredensial/secret atau `.env` di kode, seluruh input memakai validasi *server-side*, query SQL menggunakan *prepared statements*, dan output HTML menerapkan *XSS escaping*.
+3. **Periksa Log, Console & Kebersihan Kode**: Pastikan log server PHP/SQL dan Console browser bebas error, serta tidak ada sisa kode debug (`var_dump`, `print_r`, `dd`, `console.log`).
+4. **Review Perubahan Lokal**: Periksa seluruh perubahan dengan `git status` dan `git diff` untuk memastikan tidak ada file liar atau perubahan di luar cakupan Issue.
 
-### Langkah 4 — Local Verification
-- Uji hasil implementasi secara langsung di lingkungan lokal berdasarkan **Checklist Uji Lokal** pada Issue:
-  - Periksa alur fitur dan aturan bisnis (validasi stok, status `ENUM`, anti *double booking*, proteksi transaksi `selesai`).
-  - Pastikan tidak ada error PHP, query SQL, maupun console browser.
-  - Verifikasi validasi *server-side*, *prepared statements*, dan *escaping* output.
+### Fase 4: GitHub PR, Merge & Cleanup
+1. Commit perubahan menggunakan format **Conventional Commits** disertai referensi **`closes #X`**, lalu push branch ke GitHub:
+   ```bash
+   git add <file-yang-diubah>
+   git commit -m "feat: <ringkasan perubahan> (closes #<X>)"
+   git push -u origin feat/issue-<X>-<deskripsi-singkat>
+   ```
+2. Buka **Pull Request (PR)** menuju branch `main` menggunakan `.github/pull_request_template.md`, lengkapi bukti/cara uji lokal dan *Checklist Quality Gate*, lalu tunggu check CI (`PHP Syntax Lint`) berstatus hijau.
+3. Tinjau tab ***Files Changed*** di halaman PR GitHub untuk verifikasi akhir, lalu lakukan **Squash and merge** agar riwayat branch `main` tetap bersih dan linear (1 Issue = 1 commit terpadu).
+4. Hapus branch fitur di GitHub setelah merge selesai, lalu bersihkan branch lokal dan perbarui `main` lokal:
+   ```bash
+   git checkout main
+   git pull origin main
+   git branch -d feat/issue-<X>-<deskripsi-singkat>
+   git fetch --prune
+   ```
 
-### Langkah 5 — Commit & PR dengan `closes #X`
-- Lakukan commit dengan pesan yang rapi dan deskriptif, lalu push branch ke GitHub:
-  ```bash
-  git status
-  git add <file-yang-diubah>
-  git commit -m "feat: <ringkasan perubahan> (#<nomor-issue>)"
-  git push -u origin feat/issue-<nomor>-<ringkasan-singkat>
-  ```
-- Buat **Pull Request** menuju `main` menggunakan `.github/pull_request_template.md` dan wajib cantumkan kata kunci **`closes #<nomor-issue>`** agar Issue tertutup otomatis saat PR di-merge.
+---
 
-### Langkah 6 — Review & Merge
-- Lakukan *self-review* pada seluruh *diff* kode di Pull Request GitHub dan pastikan setiap item pada checklist verifikasi sudah terpenuhi.
-- Merge PR ke `main`, hapus branch fitur yang sudah selesai, lalu perbarui kembali branch `main` lokal sebelum mengambil Issue berikutnya.
+## Ringkasan Konvensi Branch & Commit
+
+### Konvensi Penamaan Branch
+| Pola Branch | Kegunaan | Contoh |
+| --- | --- | --- |
+| `feat/issue-X-...` | Penambahan fitur baru | `feat/issue-1-katalog-produk-ternak` |
+| `fix/issue-X-...` | Perbaikan bug / aturan bisnis | `fix/issue-5-validasi-stok-checkout` |
+| `docs/issue-X-...` | Pembaruan dokumentasi, ERD, flowchart | `docs/issue-2-dokumentasi-erd` |
+| `refactor/issue-X-...` | Refaktorisasi kode tanpa ubah perilaku | `refactor/issue-8-rapikan-controller` |
+
+### Format Commit
+Format standar (*Conventional Commits*): `<tipe>: <ringkasan singkat> (closes #X)`
+
+| Prefiks | Kegunaan | Contoh Commit |
+| --- | --- | --- |
+| `feat:` | Fitur baru untuk pengguna/sistem | `feat: tambahkan halaman katalog produk ternak (closes #1)` |
+| `fix:` | Perbaikan bug atau celah validasi | `fix: cegah double booking saat checkout bersamaan (closes #5)` |
+| `docs:` | Perubahan dokumentasi saja | `docs: perbarui panduan alur kerja menjadi NaRa Flow v2.0` |
+| `refactor:` | Penataan ulang kode tanpa ubah fitur | `refactor: pisahkan helper validasi di PesananController (closes #8)` |
+| `chore:` | Konfigurasi, CI/CD, template, pemeliharaan | `chore: tambahkan workflow CI php-lint.yml` |

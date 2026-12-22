@@ -1,0 +1,52 @@
+name: PHP Syntax Lint
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  php-lint:
+    name: Cek Sintaks PHP (php -l)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repositori
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+
+      - name: Jalankan php -l pada seluruh file PHP
+        shell: bash
+        run: |
+          COUNT=0
+          ERRORS=0
+
+          while IFS= read -r -d '' file; do
+            COUNT=$((COUNT + 1))
+            if ! php -l "$file"; then
+              ERRORS=1
+            fi
+          done < <(find . -type d \( -name vendor -o -name node_modules -o -name .git \) -prune -o -type f -name '*.php' -print0)
+
+          if [ "$COUNT" -eq 0 ]; then
+            echo "Belum ada file .php yang ditemukan. Pengecekan lint dilewati."
+            exit 0
+          fi
+
+          if [ "$ERRORS" -ne 0 ]; then
+            echo "Ditemukan error sintaks PHP. Perbaiki sebelum merge ke main."
+            exit 1
+          fi
+
+          echo "Berhasil memeriksa $COUNT file PHP tanpa error sintaks."
