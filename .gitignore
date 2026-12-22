@@ -1,0 +1,49 @@
+# Lingkungan & Konfigurasi Sensitif
+.env
+.env.*
+!.env.example
+
+# Dependensi PHP & Node
+/vendor/
+/node_modules/
+composer.phar
+
+# File Log
+*.log
+/logs/
+/storage/logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Cache & File Sementara
+/cache/
+/.cache/
+*.cache
+.phpunit.result.cache
+/tmp/
+/temp/
+
+# Hasil Build Frontend (jika digunakan)
+/dist/
+/build/
+
+# File Sistem Operasi
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*~
+
+# Editor & IDE
+/.vscode/
+/.idea/
+/.fleet/
+*.swp
+*.swo
+*.sublime-workspace
