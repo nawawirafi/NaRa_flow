@@ -15,7 +15,7 @@ assignees: ""
 ## Ruang Lingkup
 
 ### In-Scope (Termasuk Dikerjakan)
-<!-- Daftar spesifik fitur, halaman, atau file yang HARUS dikerjakan pada Issue ini. -->
+<!-- Daftar spesifik fitur, dokumen, atau bagian yang HARUS dikerjakan pada Issue ini. -->
 - 
 - 
 
@@ -26,14 +26,10 @@ assignees: ""
 ---
 
 ## Aturan Bisnis Terkait
-<!-- Tandai atau tambahkan aturan bisnis dari RULES.md / docs/ yang berlaku untuk Issue ini. -->
-- [ ] Selaras dengan `RULES.md` dan dokumentasi terkait di `docs/` (AS-IS/TO-BE, ERD, flowchart).
-- [ ] Validasi stok di sisi server sebelum checkout.
-- [ ] Pembaruan status produk otomatis (`tersedia` -> `dipesan` -> `terjual` / kembali `tersedia` saat batal) untuk mencegah *double booking*.
-- [ ] Transaksi berstatus `selesai` tidak boleh di-*hard delete*.
-- [ ] Konvensi database & kode (`id` Primary Key, `snake_case`, `ENUM` konsisten, komentar & pesan error berbahasa Indonesia).
-- [ ] Perubahan skema database (jika ada) dibuat via skrip migrasi baru di `database/migrations/`.
-- [ ] Aturan bisnis khusus lainnya *(isi jika ada)*:
+<!-- Cantumkan aturan bisnis, batasan teknis, atau referensi dari RULES.md yang berlaku untuk Issue ini. -->
+- [ ] Selaras dengan `RULES.md` dan dokumen pendukung proyek terkait.
+- [ ] Perubahan skema/konfigurasi (jika ada) mengikuti prosedur aman tanpa merusak data lama.
+- [ ] Aturan bisnis / batasan spesifik lainnya:
   - 
 
 ---
@@ -42,5 +38,5 @@ assignees: ""
 <!-- Kriteria terukur agar Issue ini dinyatakan selesai (mencakup happy path, skenario gagal, dan Quality Gate). -->
 - [ ] **Happy Path**: 
 - [ ] **Skenario Gagal / Edge Case**: 
-- [ ] **Keamanan Dasar**: Validasi *server-side*, *prepared statements*, *XSS escaping*, serta bebas kredensial/secret/`.env` di kode.
-- [ ] **Kebersihan Kode & Log**: Bebas error log/console, bebas `var_dump`/`console.log` sisa debug, dan lolos `php -l`.
+- [ ] **Keamanan Dasar**: Validasi input aman, query/output terlindungi (bila berlaku), dan bebas kredensial/secret/`.env`.
+- [ ] **Kebersihan Kode & Log**: Bebas error log/console dan bebas kode debug (`var_dump`/`console.log`, dsb.).

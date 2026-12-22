@@ -3,31 +3,10 @@
 .env.*
 !.env.example
 
-# Dependensi PHP & Node
-/vendor/
-/node_modules/
-composer.phar
-
-# File Log
+# File Log & Sementara
 *.log
-/logs/
-/storage/logs/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-# Cache & File Sementara
-/cache/
-/.cache/
-*.cache
-.phpunit.result.cache
 /tmp/
 /temp/
-
-# Hasil Build Frontend (jika digunakan)
-/dist/
-/build/
 
 # File Sistem Operasi
 .DS_Store
