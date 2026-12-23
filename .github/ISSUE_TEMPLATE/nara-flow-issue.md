@@ -1,21 +1,22 @@
 ---
-name: NaRa Flow v2.0 Issue
-about: Template spesifikasi tugas tunggal berbasis NaRa Flow v2.0 (1 Issue · 1 Branch · 1 PR)
-title: "[TUGAS] "
-labels: ""
+name: NaRa Flow v3.0 — Fitur & Tugas
+about: Template spesifikasi fitur atau peningkatan UI/UX berbasis NaRa Flow v3.0 (1 Issue · 1 Branch · 1 PR)
+title: "[FEAT] "
+labels: ["enhancement", "nara-flow-v3"]
 assignees: ""
 ---
 
-## Tujuan
-<!-- Jelaskan masalah yang ingin diselesaikan atau hasil akhir yang ingin dicapai dari Issue ini. -->
+## 1. Tujuan & Kebutuhan Pengguna
+<!-- Jelaskan masalah yang ingin diselesaikan, peran pengguna yang terdampak, dan hasil akhir yang ingin dicapai. -->
 
 
 ---
 
-## Ruang Lingkup
+## 2. Ruang Lingkup & Rencana Branch
+- **Rencana Nama Branch**: `feat/issue-<X>-<deskripsi-singkat>`
 
 ### In-Scope (Termasuk Dikerjakan)
-<!-- Daftar spesifik fitur, dokumen, atau bagian yang HARUS dikerjakan pada Issue ini. -->
+<!-- Daftar spesifik fitur, halaman, file MVC, atau dokumen yang HARUS dikerjakan pada Issue ini. -->
 - 
 - 
 
@@ -25,18 +26,28 @@ assignees: ""
 
 ---
 
-## Aturan Bisnis Terkait
-<!-- Cantumkan aturan bisnis, batasan teknis, atau referensi dari RULES.md yang berlaku untuk Issue ini. -->
-- [ ] Selaras dengan `RULES.md` dan dokumen pendukung proyek terkait.
-- [ ] Perubahan skema/konfigurasi (jika ada) mengikuti prosedur aman tanpa merusak data lama.
-- [ ] Aturan bisnis / batasan spesifik lainnya:
+## 3. Spesifikasi UI/UX & Pengalaman Pengguna
+<!-- Tandai yang relevan bila Issue ini menyentuh tampilan halaman atau interaksi pengguna. -->
+- [ ] **Mobile-First & Responsif**: Tampil rapi mulai dari layar ponsel (`360px`), tablet (`768px`), hingga desktop (`1280px+`) dengan area sentuh minimal `44x44px`.
+- [ ] **Konsistensi Design System**: Mengikuti token warna, tipografi, spasi, dan gaya komponen proyek (`docs/UI_UX_GUIDELINES.md`).
+- [ ] **Kelengkapan UX State**: Memiliki *Empty State* informatif (bila data kosong), *Badge Status* yang jelas, *Toast/Flash Feedback*, label form eksplisit, dan retensi isian (*old input*) saat validasi gagal.
+- [ ] *Tidak menyentuh antarmuka (perubahan murni backend / konfigurasi / dokumentasi).*
+
+---
+
+## 4. Dampak Database & Aturan Bisnis / Isolasi Akses
+- [ ] Selaras dengan `RULES.md` proyek.
+- [ ] **Database**: Tidak ada perubahan skema / Menggunakan file migrasi *append-only* baru bernomor urut berikutnya di `database/migrations/` *(dilarang mengubah migrasi lama)*.
+- [ ] **Isolasi Hak Akses**: Setiap aksi baca/ubah/verifikasi/hapus difilter ketat berdasarkan otorisasi sesi server (bukan dari parameter URL/input form).
+- [ ] Aturan bisnis spesifik terkait Issue ini:
   - 
 
 ---
 
-## Acceptance Criteria
-<!-- Kriteria terukur agar Issue ini dinyatakan selesai (mencakup happy path, skenario gagal, dan Quality Gate). -->
+## 5. Acceptance Criteria
+<!-- Kriteria terukur agar Issue ini dinyatakan selesai. -->
 - [ ] **Happy Path**: 
 - [ ] **Skenario Gagal / Edge Case**: 
-- [ ] **Keamanan Dasar**: Validasi input aman, query/output terlindungi (bila berlaku), dan bebas kredensial/secret/`.env`.
-- [ ] **Kebersihan Kode & Log**: Bebas error log/console dan bebas kode debug (`var_dump`/`console.log`, dsb.).
+- [ ] **Kualitas UI/UX**: Antarmuka bersih, responsif, kontras mudah dibaca, dan ramah pengguna.
+- [ ] **Keamanan**: Validasi server-side, *prepared statements*, *XSS escaping*, proteksi CSRF, dan bebas `.env`/kredensial.
+- [ ] **Kebersihan Kode & CI**: Bebas sisa debug (`var_dump`/`print_r`/`dd`/`console.log`), lolos lint sintaks, dan pipeline CI hijau.

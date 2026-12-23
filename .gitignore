@@ -1,12 +1,27 @@
-# Lingkungan & Konfigurasi Sensitif
+# Lingkungan & Konfigurasi Sensitif (DILARANG DI-COMMIT)
 .env
 .env.*
 !.env.example
 
-# File Log & Sementara
+# File Log, Cache & Sementara
 *.log
 /tmp/
 /temp/
+/cache/
+/storage/logs/*
+!/storage/logs/.gitkeep
+
+# Dependensi & Artefak Build (bila digunakan pada proyek adopsi)
+/vendor/
+/node_modules/
+/dist/
+/build/
+
+# Unggahan Runtime Pengguna (bila proyek memiliki folder uploads)
+/public/uploads/*
+!/public/uploads/.gitkeep
+/public/images/uploads/*
+!/public/images/uploads/.gitkeep
 
 # File Sistem Operasi
 .DS_Store
