@@ -1,64 +1,87 @@
-# NaRa Flow v2.0 (Nawawi Rafi Flow)
+# NaRa Flow v3.0 (Nawawi Rafi Flow)
 
-**NaRa Flow v2.0** (*Nawawi Rafi Flow*) adalah model kerja pengembangan perangkat lunak berbasis **Solo Issue-to-PR (`1 Issue · 1 Branch · 1 PR`)** dengan kolaborasi **Google Antigravity + GitHub**. Repositori ini dikhususkan sebagai **blueprint, pedoman, dan template standar model kerja** yang bersih serta siap diadopsi ke berbagai proyek.
+**NaRa Flow v3.0** (*Nawawi Rafi Flow*) adalah model kerja rekayasa perangkat lunak berbasis **Solo Issue-to-PR (`1 Issue · 1 Branch · 1 PR`)** yang mengintegrasikan **Google Antigravity + GitHub**.
+
+Repositori ini merupakan **blueprint, pedoman standar, dan starter template resmi** yang siap diadopsi untuk membangun berbagai proyek aplikasi web modern dengan **arsitektur kode yang bersih, keamanan kuat, isolasi akses terjamin, serta antarmuka UI/UX yang menarik dan ramah pengguna (*user-friendly*)**.
 
 ---
 
-## Struktur Repositori
+## Apa yang Baru di NaRa Flow v3.0?
+
+1. **Siklus 5 Fase Terintegrasi**: Pengembangan dari 4 fase (v2.0) menjadi **5 Fase** dengan pemisahan tegas antara *Quality Gate & Audit UI/UX*, *Automated CI/CD & Pull Request*, serta *Semantic Release & CHANGELOG*.
+2. **Standar Wajib UI/UX Modern & Mobile-First**: Pedoman desain terstruktur (Design Tokens CSS, tata letak responsif `360px`–`1280px+`, ergonomi sentuh `>= 44px`, kelengkapan *Empty State*, *Toast Feedback*, *Old Input Retention*, dan aksesibilitas WCAG AA).
+3. **Disiplin Skema Database & Isolasi Hak Akses**: Standar migrasi database *append-only* bernomor urut, filter otorisasi berbasis sesi server, dan perlindungan jejak audit (*no hard delete* pada transaksi/data final).
+4. **Automated CI Quality Gate**: Pipeline GitHub Actions siap pakai (`.github/workflows/ci-check.yml`) untuk mencegah kebocoran `.env`, memeriksa sintaks kode (`php -l`), dan menolak sisa fungsi debug secara otomatis.
+5. **Kit Master Prompt Proyek Baru**: Paket prompt siap salin di [`docs/MASTER_PROMPT.md`](./docs/MASTER_PROMPT.md) untuk menginisialisasi proyek web baru maupun mengeksekusi fitur harian di Google Antigravity.
+
+---
+
+## Struktur Repositori Blueprint
 
 ```text
 .
 ├── .github/
 │   ├── ISSUE_TEMPLATE/
-│   │   └── nara-flow-issue.md     # Template Issue GitHub standar NaRa Flow v2.0
-│   └── pull_request_template.md   # Template Pull Request & Quality Gate ke main
-├── .gitignore                     # Pengecualian file sensitif, OS, dan editor
-├── README.md                      # Panduan utama model kerja NaRa Flow v2.0
-└── RULES.md                       # Aturan teknis, Quality Gate, DoD, & guardrails AI
+│   │   ├── nara-flow-issue.md     # Template Issue spesifikasi fitur & UI/UX (v3.0)
+│   │   └── nara-flow-bug.md       # Template laporan bug, regresi UI, atau celah keamanan
+│   ├── workflows/
+│   │   └── ci-check.yml           # Pipeline CI: proteksi .env, lint sintaks & cek debug
+│   └── pull_request_template.md   # Template Pull Request & Checklist Quality Gate v3.0
+├── docs/
+│   ├── MASTER_PROMPT.md           # Master Prompt pembuatan web baru & eksekusi harian AI
+│   └── UI_UX_GUIDELINES.md        # Standar Design System, komponen & UX ramah pengguna
+├── .gitignore                     # Pengecualian file sensitif (.env), cache, OS & editor
+├── CHANGELOG.md                   # Riwayat rilis versi (Keep a Changelog + SemVer)
+├── README.md                      # Panduan utama model kerja NaRa Flow v3.0
+└── RULES.md                       # Aturan teknis, Standar UI/UX, Quality Gate & Guardrails AI
 ```
 
 ---
 
-## Alur Kerja: NaRa Flow v2.0 (4 Fase)
+## Alur Kerja: NaRa Flow v3.0 (5 Fase)
 
 ```text
-[Fase 1: Persiapan & Spec] -> [Fase 2: Eksekusi di Antigravity]
-        -> [Fase 3: Verifikasi & Quality Gate] -> [Fase 4: GitHub PR, Merge & Cleanup]
+[Fase 1: Spec, UI/UX Plan & Issue] -> [Fase 2: Branch & Eksekusi di Antigravity]
+  -> [Fase 3: Quality Gate, Audit UI/UX & Isolasi Akses]
+  -> [Fase 4: GitHub CI/CD & Pull Request] -> [Fase 5: Release, CHANGELOG & Cleanup]
 ```
 
-### Fase 1: Persiapan & Spec
-1. Pilih atau buat **1 Issue** di GitHub menggunakan template `.github/ISSUE_TEMPLATE/nara-flow-issue.md` dengan kriteria selesai (*Acceptance Criteria*) serta batasan *In-Scope* dan *Out-of-Scope* yang jelas.
-2. Pastikan [`RULES.md`](./RULES.md) dan dokumen pendukung proyek (jika ada) sudah selaras dengan spesifikasi Issue.
-3. Sinkronkan branch `main` lokal dan buat branch baru yang spesifik untuk Issue tersebut:
+### Fase 1: Spec, UI/UX Plan & GitHub Issue
+1. Buat **1 Issue** di GitHub menggunakan `.github/ISSUE_TEMPLATE/nara-flow-issue.md` (atau `nara-flow-bug.md` untuk perbaikan bug).
+2. Tetapkan batasan **In-Scope** dan **Out-of-Scope**, ekspektasi komponen **UI/UX**, dampak database (jika ada), serta *Acceptance Criteria* yang terukur.
+3. Pastikan [`RULES.md`](./RULES.md) proyek selaras dengan aturan bisnis yang dibutuhkan.
+
+### Fase 2: Branch & Eksekusi di Antigravity
+1. Sinkronkan branch `main` lokal, lalu buat branch baru khusus untuk Issue aktif:
    ```bash
    git checkout main
    git pull origin main
    git checkout -b feat/issue-<X>-<deskripsi-singkat>
    ```
+2. Instruksikan agen AI di **Google Antigravity** (gunakan template di [`docs/MASTER_PROMPT.md`](./docs/MASTER_PROMPT.md)) untuk membaca [`RULES.md`](./RULES.md) dan [`docs/UI_UX_GUIDELINES.md`](./docs/UI_UX_GUIDELINES.md) sebelum menulis kode.
+3. Jaga eksekusi tetap fokus pada **1 Issue**, tidak menyentuh `.env`, tidak menimpa migrasi lama, dan selalu menghasilkan laporan **Definition of Done (DoD)** di akhir sesi.
 
-### Fase 2: Eksekusi di Antigravity
-1. Arahkan agen AI di **Google Antigravity** untuk membaca [`RULES.md`](./RULES.md) terlebih dahulu sebelum melakukan perubahan.
-2. Batasi ruang lingkup eksekusi hanya pada **1 Issue** sesuai cakupan *In-Scope* pada branch aktif.
-3. Pantau perubahan (*diff*) selama pengerjaan agar tidak melebar keluar ruang lingkup, tidak menyentuh file sensitif (`.env`), dan tetap menjaga integritas fitur yang sudah ada.
-4. Di akhir sesi, agen AI wajib melaporkan **Definition of Done (DoD)**: daftar file yang diubah, dampak database/konfigurasi (jika ada), dan langkah uji manual.
+### Fase 3: Quality Gate, Audit UI/UX & Uji Isolasi Akses
+Sebelum melakukan commit, verifikasi empat pilar kualitas berikut:
+1. **Fungsional & Sintaks**: Uji *happy path* dan skenario gagal (*edge case*), serta pastikan lolos pemeriksaan sintaks (mis. `php -l`).
+2. **Keamanan & Isolasi Akses**: Pastikan validasi *server-side*, *prepared statements*, *XSS escaping*, proteksi CSRF, serta filter hak akses berbasis sesi server berjalan ketat.
+3. **Kelayakan UI/UX**: Pastikan tampilan rapi dan responsif di layar ponsel (`360px+`) hingga desktop (`1280px+`), formulir ramah pengguna, serta memiliki *empty state* dan notifikasi umpan balik yang jelas.
+4. **Kebersihan Kode**: Jalankan `git status` dan `git diff`, pastikan bebas file liar, bebas `.env`, dan bebas kode debug (`var_dump`, `print_r`, `dd`, `console.log`).
 
-### Fase 3: Verifikasi & Quality Gate
-Sebelum melakukan commit dan membuka Pull Request, jalankan pemeriksaan **Quality Gate**:
-1. **Uji Fungsional**: Verifikasi *happy path* maupun skenario gagal (*edge case* dan validasi input) sesuai *Acceptance Criteria*.
-2. **Cek Keamanan Dasar**: Pastikan bebas kredensial/secret/`.env` di dalam kode, input tervalidasi dengan aman, serta query/output terlindungi dari celah injeksi dan XSS.
-3. **Periksa Log, Console & Kebersihan Kode**: Pastikan tidak ada error pada log/console dan hapus seluruh sisa kode debug (`var_dump`, `print_r`, `dd`, `console.log`, dsb.).
-4. **Review Perubahan Lokal**: Jalankan `git status` dan `git diff` untuk memastikan tidak ada file liar atau perubahan di luar ruang lingkup Issue.
-
-### Fase 4: GitHub PR, Merge & Cleanup
-1. Commit perubahan menggunakan format **Conventional Commits** disertai referensi **`closes #X`**, lalu push branch ke GitHub:
+### Fase 4: GitHub CI/CD & Pull Request
+1. Commit perubahan dengan format **Conventional Commits** disertai referensi `closes #X`, lalu push branch ke GitHub:
    ```bash
    git add <file-yang-diubah>
    git commit -m "feat: <ringkasan perubahan> (closes #<X>)"
    git push -u origin feat/issue-<X>-<deskripsi-singkat>
    ```
-2. Buka **Pull Request (PR)** menuju branch `main` menggunakan `.github/pull_request_template.md`, lengkapi cara uji lokal dan *Checklist Quality Gate*.
-3. Tinjau tab ***Files Changed*** pada halaman PR di GitHub, pastikan semua pemeriksaan lolos, lalu gabungkan menggunakan **Squash and merge** agar riwayat branch `main` tetap bersih dan linear (1 Issue = 1 commit terpadu).
-4. Hapus branch fitur di GitHub setelah merge selesai, lalu bersihkan branch lokal dan perbarui `main` lokal:
+2. Buka **Pull Request (PR)** ke branch `main` menggunakan `.github/pull_request_template.md`.
+3. Pastikan workflow GitHub Actions (`ci-check.yml`) berstatus **Hijau (Pass)** dan tinjau tab *Files Changed*.
+
+### Fase 5: Release, CHANGELOG & Cleanup
+1. Gabungkan PR ke `main` menggunakan **Squash and merge** agar riwayat `main` tetap bersih dan linear (`1 Issue = 1 Commit`).
+2. Perbarui [`CHANGELOG.md`](./CHANGELOG.md) sesuai standar *Keep a Changelog* dan buat Git Tag (*Semantic Versioning*: `v0.1.0`, `v0.2.0`, `v1.0.0`) saat mencapai tonggak rilis.
+3. Hapus branch fitur di GitHub dan bersihkan branch lokal:
    ```bash
    git checkout main
    git pull origin main
@@ -72,26 +95,30 @@ Sebelum melakukan commit dan membuka Pull Request, jalankan pemeriksaan **Qualit
 
 ### Konvensi Penamaan Branch
 | Pola Branch | Kegunaan | Contoh |
-| --- | --- | --- |
-| `feat/issue-X-...` | Penambahan fitur baru | `feat/issue-1-halaman-utama` |
-| `fix/issue-X-...` | Perbaikan bug / logika | `fix/issue-5-validasi-input` |
+| :--- | :--- | :--- |
+| `feat/issue-X-...` | Penambahan fitur atau modul baru | `feat/issue-1-katalog-produk` |
+| `ui/issue-X-...` | Peningkatan desain antarmuka & UX | `ui/issue-3-redesign-dashboard-responsif` |
+| `fix/issue-X-...` | Perbaikan bug, validasi, atau celah akses | `fix/issue-5-filter-isolasi-sesi` |
 | `docs/issue-X-...` | Pembaruan dokumentasi & panduan | `docs/issue-2-panduan-instalasi` |
-| `refactor/issue-X-...` | Refaktorisasi tanpa ubah perilaku | `refactor/issue-8-rapikan-modul` |
+| `refactor/issue-X-...` | Penataan kode tanpa mengubah perilaku | `refactor/issue-8-rapikan-controller` |
+| `chore/issue-X-...` | Konfigurasi proyek, template, atau CI/CD | `chore/issue-4-optimasi-ci-workflow` |
 
-### Format Commit
-Format standar (*Conventional Commits*): `<tipe>: <ringkasan singkat> (closes #X)`
+### Format Commit (*Conventional Commits*)
+Format standar: `<tipe>: <ringkasan singkat dalam Bahasa Indonesia> (closes #X)`
 
 | Prefiks | Kegunaan | Contoh Commit |
-| --- | --- | --- |
-| `feat:` | Penambahan fitur baru | `feat: tambahkan modul autentikasi pengguna (closes #1)` |
-| `fix:` | Perbaikan bug atau celah validasi | `fix: perbaiki penanganan input kosong (closes #5)` |
-| `docs:` | Perubahan dokumentasi saja | `docs: perbarui panduan alur kerja NaRa Flow v2.0` |
-| `refactor:` | Penataan ulang kode tanpa ubah fitur | `refactor: sederhanakan fungsi helper validasi (closes #8)` |
-| `chore:` | Pemeliharaan konfigurasi, template, CI/CD | `chore: rapikan template Issue dan PR GitHub` |
+| :--- | :--- | :--- |
+| `feat:` | Penambahan fitur baru | `feat: tambahkan modul verifikasi produk (closes #2)` |
+| `ui:` | Penyempurnaan tampilan, CSS, atau interaksi UX | `ui: terapkan kartu responsif dan empty state katalog (closes #3)` |
+| `fix:` | Perbaikan bug atau celah keamanan | `fix: kunci filter sesi wilayah pada halaman edit (closes #5)` |
+| `docs:` | Perubahan dokumentasi | `docs: perbarui spesifikasi arsitektur di README` |
+| `refactor:` | Refaktorisasi struktur kode internal | `refactor: pisahkan komponen alert dan badge status (closes #8)` |
+| `chore:` | Pemeliharaan konfigurasi, CI/CD, atau rilis | `chore: rilis versi v0.1.0 dan perbarui CHANGELOG` |
 
 ---
 
-## Cara Menggunakan pada Proyek Baru
-1. Salin `RULES.md`, `.gitignore`, dan folder `.github/` ke root repositori proyek Anda.
-2. Lengkapi bagian **Konteks Proyek & Aturan Khusus** pada `RULES.md` sesuai tech stack dan aturan bisnis proyek tersebut.
-3. Mulai pengembangan secara disiplin dengan alur **NaRa Flow v2.0** (`1 Issue · 1 Branch · 1 PR`).
+## Cara Menggunakan pada Proyek Web Baru
+
+1. **Gunakan sebagai Template**: Klik **Use this template** di GitHub (atau salin `.github/`, `docs/`, `.gitignore`, `CHANGELOG.md`, dan `RULES.md` ke folder proyek baru Anda).
+2. **Sesuaikan Konteks Proyek**: Isi bagian **Template Penyesuaian Proyek** di akhir [`RULES.md`](./RULES.md) sesuai domain aplikasi dan stack yang dipakai.
+3. **Jalankan Master Prompt di Antigravity**: Salin prompt inisialisasi dari [`docs/MASTER_PROMPT.md`](./docs/MASTER_PROMPT.md) ke **Google Antigravity** untuk membangun struktur aplikasi awal, design system UI/UX, dan mulai siklus Issue pertama Anda.
