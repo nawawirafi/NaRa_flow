@@ -1,4 +1,4 @@
-name: NaRa Flow v3.0 — CI Quality Gate
+name: NaRa Flow v4.0 — Smart CI Quality Gate
 
 on:
   push:
@@ -12,53 +12,99 @@ on:
 
 jobs:
   quality-gate:
-    name: Security, Syntax Lint & Clean Code Gate
+    name: Secret Guard, Multi-Stack Lint & Clean Code Gate
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repositori
         uses: actions/checkout@v4
 
-      - name: Pastikan File .env Tidak Ikut Ter-commit
+      - name: Gate 1 — Proteksi File Sensitif (.env, Key & DB Lokal)
         run: |
+          has_secret=0
           if [ -f ".env" ]; then
             echo "::error::File sensitif .env terdeteksi di dalam repositori! Hapus segera dari indeks Git."
+            has_secret=1
+          fi
+
+          mapfile -t leaked_files < <(find . -type f \( -name "*.pem" -o -name "*.key" -o -name "*.sqlite" -o -name "*.sqlite3" \) -not -path "./.git/*" -not -path "./vendor/*" -not -path "./node_modules/*")
+          if [ "${#leaked_files[@]}" -gt 0 ]; then
+            echo "::error::File kunci rahasia atau database lokal terdeteksi di dalam repositori: ${leaked_files[*]}"
+            has_secret=1
+          fi
+
+          if grep -rnE "BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY" . --exclude-dir=".git" --exclude-dir="vendor" --exclude-dir="node_modules" --exclude="ci-check.yml" 2>/dev/null; then
+            echo "::error::Terdeteksi pola Private Key di dalam kode sumber!"
+            has_secret=1
+          fi
+
+          if [ "$has_secret" -ne 0 ]; then
             exit 1
           fi
-          echo "Aman: Tidak ada file .env yang ter-commit."
+          echo "Aman: Tidak ada file .env, private key, atau database pengembangan lokal yang bocor."
 
-      - name: Setup PHP 8.2 (untuk proyek berbasis PHP)
+      - name: Setup PHP 8.2 (Aktif Otomatis Bila Ada File PHP)
+        id: check_php
+        run: |
+          count=$(find . -type f -name "*.php" -not -path "./vendor/*" -not -path "./node_modules/*" | wc -l)
+          echo "php_count=$count" >> "$GITHUB_OUTPUT"
+
+      - name: Install PHP Runtime
+        if: steps.check_php.outputs.php_count != '0'
         uses: shivammathur/setup-php@v2
         with:
           php-version: "8.2"
           coverage: none
 
-      - name: Pemeriksaan Sintaks PHP (php -l)
+      - name: Gate 2A — Pemeriksaan Sintaks PHP (php -l)
+        if: steps.check_php.outputs.php_count != '0'
         run: |
           mapfile -t php_files < <(find . -type f -name "*.php" -not -path "./vendor/*" -not -path "./node_modules/*")
-          if [ "${#php_files[@]}" -eq 0 ]; then
-            echo "Info: Tidak ditemukan file .php (mode blueprint atau non-PHP). Lewati php -l."
-            exit 0
-          fi
-
           has_error=0
           for file in "${php_files[@]}"; do
             if ! php -l "$file"; then
               has_error=1
             fi
           done
-
           if [ "$has_error" -ne 0 ]; then
             echo "::error::Pemeriksaan sintaks PHP gagal pada satu atau lebih file."
             exit 1
           fi
-          echo "Sukses: Seluruh (${#php_files[@]}) file PHP lolos pemeriksaan php -l."
+          echo "Sukses: Seluruh (${#php_files[@]}) file PHP lolos php -l."
 
-      - name: Deteksi Sisa Fungsi Debug pada Kode Aplikasi
+      - name: Gate 2B — Pemeriksaan Sintaks JavaScript & Python (Multi-Stack)
+        run: |
+          has_error=0
+
+          mapfile -t js_files < <(find . -type f \( -name "*.js" -o -name "*.mjs" \) -not -path "./vendor/*" -not -path "./node_modules/*" -not -path "./.next/*" -not -path "./dist/*" -not -path "./build/*")
+          if [ "${#js_files[@]}" -gt 0 ]; then
+            for file in "${js_files[@]}"; do
+              if ! node --check "$file"; then
+                has_error=1
+              fi
+            done
+            echo "Diperiksa: ${#js_files[@]} file JavaScript dengan node --check."
+          fi
+
+          mapfile -t py_files < <(find . -type f -name "*.py" -not -path "./.venv/*" -not -path "./vendor/*" -not -path "./node_modules/*")
+          if [ "${#py_files[@]}" -gt 0 ]; then
+            if ! python3 -m py_compile "${py_files[@]}"; then
+              has_error=1
+            fi
+            echo "Diperiksa: ${#py_files[@]} file Python dengan py_compile."
+          fi
+
+          if [ "$has_error" -ne 0 ]; then
+            echo "::error::Pemeriksaan sintaks JavaScript/Python menemukan kesalahan."
+            exit 1
+          fi
+          echo "Aman: Pemeriksaan sintaks multi-stack selesai."
+
+      - name: Gate 3 — Deteksi Sisa Fungsi Debug pada Direktori Aplikasi
         run: |
           has_debug=0
           scan_dirs=()
-          for dir in app views public src resources; do
+          for dir in app views public src resources pages components controllers models; do
             if [ -d "$dir" ]; then
               scan_dirs+=("$dir")
             fi
@@ -74,8 +120,13 @@ jobs:
             has_debug=1
           fi
 
-          if grep -rnE "\bconsole\.log\s*\(" "${scan_dirs[@]}" --include="*.js" --include="*.php" --include="*.html" 2>/dev/null; then
-            echo "::error::Ditemukan sisa console.log pada kode antarmuka!"
+          if grep -rnE "\bconsole\.log\s*\(" "${scan_dirs[@]}" --include="*.js" --include="*.ts" --include="*.tsx" --include="*.jsx" --include="*.php" --include="*.html" 2>/dev/null; then
+            echo "::error::Ditemukan sisa console.log pada kode antarmuka/aplikasi!"
+            has_debug=1
+          fi
+
+          if grep -rnE "\bpdb\.set_trace\s*\(" "${scan_dirs[@]}" --include="*.py" 2>/dev/null; then
+            echo "::error::Ditemukan sisa pdb.set_trace() pada kode Python!"
             has_debug=1
           fi
 
