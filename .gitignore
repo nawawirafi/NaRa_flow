@@ -2,6 +2,16 @@
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+
+# Database Lokal Pengembangan (Auto-Bootstrap SQLite Fallback)
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+/storage/*.db
 
 # File Log, Cache & Sementara
 *.log
@@ -14,14 +24,19 @@
 # Dependensi & Artefak Build (bila digunakan pada proyek adopsi)
 /vendor/
 /node_modules/
+/.next/
 /dist/
 /build/
+/__pycache__/
+/.venv/
 
 # Unggahan Runtime Pengguna (bila proyek memiliki folder uploads)
 /public/uploads/*
 !/public/uploads/.gitkeep
 /public/images/uploads/*
 !/public/images/uploads/.gitkeep
+/storage/uploads/*
+!/storage/uploads/.gitkeep
 
 # File Sistem Operasi
 .DS_Store

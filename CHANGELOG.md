@@ -5,22 +5,25 @@ Seluruh perubahan penting pada blueprint dan model kerja **NaRa Flow (Nawawi Raf
 Format dokumen ini mengacu pada [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/),
 dan penomoran versi mematuhi [Semantic Versioning](https://semver.org/lang/id/).
 
+## [4.0.0] - 2026-12-29
+
+### Added
+- **Integrasi Native Google Antigravity**: Menambahkan aturan selalu-aktif [`AGENTS.md`](./AGENTS.md) dan custom skill [`.agents/skills/nara-flow/SKILL.md`](./.agents/skills/nara-flow/SKILL.md) sehingga Antigravity otomatis mengenali dan menjalankan disiplin NaRa Flow tanpa perlu menyalin prompt panjang di setiap sesi.
+- **Standar Zero-Friction Auto-Bootstrap & Peluncur Lokal 1-Klik**: Mewajibkan setiap proyek aplikasi memiliki `.env.example`, auto-migrasi & seeder akun demo idempoten, skrip peluncur lokal (`jalankan-lokal.bat` / `jalankan-lokal.sh`), serta tabel akun uji di `README.md` sejak Issue fondasi awal.
+- **Live Browser & UI/UX Verification Gate**: Mewajibkan verifikasi visual dan uji alur nyata di browser pada resolusi Mobile (`360px`) & Desktop (`1280px+`) sebelum pembukaan Pull Request.
+- **Prompt Ringkas Antigravity-Native** di [`docs/MASTER_PROMPT.md`](./docs/MASTER_PROMPT.md) di samping Master Prompt mandiri untuk folder kosong.
+
+### Changed
+- **Dukungan Multi-Stack Web Modern**: Memperluas `RULES.md`, `README.md`, dan pipeline [`.github/workflows/ci-check.yml`](./.github/workflows/ci-check.yml) agar otomatis mendukung proyek PHP (MVC/Laravel), Node.js/TypeScript (Next.js/React/Express), dan Python Web, dilengkapi deteksi kebocoran `.env`/private key dan fungsi debug lintas bahasa.
+- Upgrade template Issue [`.github/ISSUE_TEMPLATE/nara-flow-issue.md`](./.github/ISSUE_TEMPLATE/nara-flow-issue.md) dan Pull Request [`.github/pull_request_template.md`](./.github/pull_request_template.md) ke **Quality Gate 5 Pilar NaRa Flow v4.0**.
+- Perluasan `.gitignore` untuk mengabaikan file database lokal pengembangan (`*.sqlite`, `*.sqlite3`, `storage/*.db`) agar aman saat menggunakan fitur auto-bootstrap lokal.
+
 ## [3.0.0] - 2026-12-24
 
 ### Added
-- Siklus kerja **NaRa Flow v3.0 (5 Fase)** yang memisahkan tahap *Quality Gate & Audit UI/UX*, *Automated CI/CD & Pull Request*, serta *Semantic Release & CHANGELOG*.
-- Standar wajib **UI/UX Modern, Menarik & User-Friendly** pada `RULES.md` beserta panduan lengkap [`docs/UI_UX_GUIDELINES.md`](./docs/UI_UX_GUIDELINES.md) (Design Tokens CSS, Mobile-First `360px`–`1280px+`, ergonomi sentuh `>= 44px`, *old input retention*, *empty state*, *status badge*, *toast notification*, dan aksesibilitas WCAG AA).
-- Kit [`docs/MASTER_PROMPT.md`](./docs/MASTER_PROMPT.md) berisi Master Prompt inisialisasi proyek web baru dan prompt operasional harian Fase 1–5 di Google Antigravity.
-- Standar pengelolaan database *append-only migrations*, isolasi hak akses berbasis sesi server, dan perlindungan jejak audit transaksi.
-- Pipeline GitHub Actions [`.github/workflows/ci-check.yml`](./.github/workflows/ci-check.yml) untuk deteksi kebocoran `.env`, pemeriksaan sintaks PHP (`php -l`), dan pendeteksian sisa fungsi debug otomatis.
-- Template laporan bug [`.github/ISSUE_TEMPLATE/nara-flow-bug.md`](./.github/ISSUE_TEMPLATE/nara-flow-bug.md) dan dokumen `CHANGELOG.md` standar.
+- Siklus kerja **NaRa Flow v3.0 (5 Fase)**, pedoman [`docs/UI_UX_GUIDELINES.md`](./docs/UI_UX_GUIDELINES.md), kit [`docs/MASTER_PROMPT.md`](./docs/MASTER_PROMPT.md), workflow CI awal `ci-check.yml`, template laporan bug `nara-flow-bug.md`, dan `CHANGELOG.md`.
 
-### Changed
-- Pembaruan menyeluruh `README.md` dan `RULES.md` dari **NaRa Flow v2.0** ke **NaRa Flow v3.0** termasuk penambahan prefiks `ui:` dan laporan **Definition of Done (DoD)** 5 poin.
-- Peningkatan [`.github/ISSUE_TEMPLATE/nara-flow-issue.md`](./.github/ISSUE_TEMPLATE/nara-flow-issue.md) dan [`.github/pull_request_template.md`](./.github/pull_request_template.md) dengan checklist UI/UX, isolasi akses, proteksi CSRF, dan status CI.
-- Perluasan `.gitignore` untuk mencakup artefak dependensi, cache aplikasi, dan direktori unggahan runtime.
-
-## [2.0.0] - Rilis Sebelumnya
+## [2.0.0] - 2026-12-22
 
 ### Added
-- Fondasi awal **NaRa Flow v2.0** berbasis *Solo Issue-to-PR* (`1 Issue · 1 Branch · 1 PR`) 4 Fase dengan `README.md`, `RULES.md`, `.gitignore`, template Issue `nara-flow-issue.md`, dan `pull_request_template.md`.
+- Fondasi **NaRa Flow v2.0** berbasis *Solo Issue-to-PR* (`1 Issue · 1 Branch · 1 PR`) 4 Fase.

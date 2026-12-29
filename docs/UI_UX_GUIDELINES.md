@@ -1,6 +1,6 @@
-# Pedoman Standar UI/UX — NaRa Flow v3.0
+# Pedoman Standar UI/UX & Verifikasi Live Browser — NaRa Flow v4.0
 
-Dokumen ini menjadi acuan wajib bagi pengembang dan agen AI (**Google Antigravity**) agar setiap website yang dibangun dengan **NaRa Flow v3.0** memiliki tampilan **modern, estetik, responsif, dan sangat mudah digunakan (*user-friendly*)** tanpa bergantung pada framework CSS berat.
+Dokumen ini menjadi acuan wajib bagi pengembang dan agen AI (**Google Antigravity**) agar setiap website yang dibangun dengan **NaRa Flow v4.0** memiliki tampilan **modern, estetik, responsif, dan sangat mudah digunakan (*user-friendly*)** tanpa bergantung pada framework CSS berat.
 
 ---
 
@@ -78,3 +78,12 @@ Setiap halaman fitur belum dianggap selesai apabila hanya menampilkan data menta
 - **Flash Alert / Toast Notification**: Setiap aksi simpan, perbarui, verifikasi, atau hapus wajib menampilkan pesan umpan balik jelas yang mudah ditutup.
 - **Konfirmasi Aksi Sensitif**: Aksi destruktif atau tidak dapat dibatalkan (menolak pengajuan, membatalkan pesanan, menghapus data) wajib meminta konfirmasi jelas yang menyebutkan nama item terkait.
 - **Optimasi Media**: Foto produk/konten wajib menggunakan `object-fit: cover` dengan rasio aspek konsisten (mis. `4:3` atau `16:10`), fallback visual rapi saat foto belum diunggah, atribut `alt` deskriptif, dan `loading="lazy"`.
+
+---
+
+## 5. Protokol Verifikasi Visual Live di Browser (Wajib Fase 3)
+
+Pemeriksaan sintaks kode statis saja tidak menjamin pengalaman pengguna yang baik. Sebelum menutup Issue UI/fitur pengguna, wajib lakukan:
+1. **Jalankan Server Lokal**: Nyalakan aplikasi melalui skrip peluncur lokal (`jalankan-lokal` / `dev`).
+2. **Uji Dua Ukuran Layar**: Verifikasi halaman secara visual di browser pada lebar **Mobile (`360px`–`390px`)** dan **Desktop (`1280px+`)** untuk memastikan tidak ada teks terpotong, tombol bertumpuk, atau *horizontal overflow*.
+3. **Uji Alur Klik & Umpan Balik**: Coba kirim form valid (*happy path*) maupun form salah (*edge case* + *old input retention*), pastikan *toast/flash feedback* tampil rapi, dan pastikan **0 error** pada Console maupun Network browser.
